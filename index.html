@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestor de Cobranzas P2P</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gestor de Cobranzas P2P</h1>
+    <p class="sub">Completá los datos del caso desde el panel y obtené un correo formal, firme y personalizado para revisar y enviar.</p>
+  </header>
+  <div class="notice">Los datos cargados son un ejemplo. Los correos los firma el área real que escribe (Soporte, Cumplimiento o Cobranzas) y solo mencionan consecuencias que la empresa efectivamente aplica. Un responsable debe revisar cada correo antes de enviarlo.</div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Monto del caso</span><strong id="kAmount">-</strong></div>
+    <div class="kpi"><span>Vence el</span><strong id="kDue">-</strong></div>
+    <div class="kpi"><span>Tipo de caso</span><strong id="kType">-</strong></div>
+    <div class="kpi"><span>Escalón</span><strong id="kStep">-</strong></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <section class="panel">
+        <h2>Escalón de comunicación</h2>
+        <div class="steps" id="steps">
+          <button type="button" data-step="1" aria-pressed="true"><b>1. Aviso</b><span>Informa y pide regularizar</span></button>
+          <button type="button" data-step="2" aria-pressed="false"><b>2. Intimación</b><span>Plazo y consecuencias</span></button>
+          <button type="button" data-step="3" aria-pressed="false"><b>3. Último aviso</b><span>Antes de actuar</span></button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Datos del caso</h2>
+        <div class="row">
+          <div><label for="caseId">N.º de caso / pedido</label><input id="caseId" value="P2P-48213"></div>
+          <div><label for="opDate">Fecha de la operación</label><input id="opDate" type="date" value="2026-11-18"></div>
+          <div><label for="userName">Nombre del usuario</label><input id="userName" value="Juan Pérez"></div>
+          <div><label for="userEmail">Correo del usuario</label><input id="userEmail" type="email" value="usuario@ejemplo.com"></div>
+          <div class="full"><label for="caseType">Tipo de caso</label>
+            <select id="caseType">
+              <option value="deuda">Saldo adeudado (no devuelto o faltante)</option>
+              <option value="reversion">Reversión o contracargo posterior a la liberación</option>
+              <option value="tyc">Incumplimiento de Términos y Condiciones</option>
+              <option value="verificacion">Operación bajo revisión (solicitud de información)</option>
+            </select></div>
+          <div><label for="amount">Monto</label><input id="amount" inputmode="decimal" value="185000"></div>
+          <div><label for="currency">Divisa</label>
+            <select id="currency"><option>ARS</option><option>USD</option><option>USDT</option><option>EUR</option><option>BRL</option></select></div>
+          <div><label for="method">Método de pago</label><input id="method" value="Transferencia bancaria"></div>
+          <div><label for="entity">Entidad</label><input id="entity" value="Banco Ejemplo S.A."></div>
+          <div class="full"><label for="facts">Hechos del caso (del panel y del chat)</label>
+            <textarea id="facts">El 18/11/2026 el usuario recibió la liberación de los fondos de la operación y, el 20/11/2026, el pago original fue revertido por la entidad emisora. Desde el 21/11/2026 se intentó contacto por el chat de la operación en tres oportunidades, sin respuesta.</textarea></div>
+          <div><label for="tycArt">Artículo de los T&amp;C</label><input id="tycArt" value="7.3"></div>
+          <div><label for="tycText">Texto del artículo (cita textual)</label><input id="tycText" value="El usuario debe restituir los fondos cuando el pago sea revertido."></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Plazo y regularización</h2>
+        <div class="row">
+          <div><label for="days">Plazo (días corridos)</label><input id="days" type="number" min="1" max="60" value="5"></div>
+          <div><label for="area">Área que firma</label>
+            <select id="area"><option>Cobranzas</option><option>Cumplimiento</option><option>Soporte</option></select></div>
+          <div class="full"><label for="payHow">Cómo regularizar (cuenta, billetera o instrucciones)</label>
+            <input id="payHow" value="Transferencia a la cuenta indicada en el panel de la operación, adjuntando el comprobante."></div>
+          <div><label for="company">Empresa</label><input id="company" value="Nombre de la empresa"></div>
+          <div><label for="signer">Nombre de quien firma</label><input id="signer" value="Nombre y Apellido"></div>
+          <div class="full"><label for="replyTo">Correo de contacto del área</label><input id="replyTo" value="cobranzas@empresa.com"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Consecuencias que la empresa aplica de verdad</h2>
+        <div class="checks" id="cons">
+          <label><input type="checkbox" value="la suspensión de su cuenta y de sus operaciones" checked> Suspensión de la cuenta</label>
+          <label><input type="checkbox" value="el bloqueo de nuevas operaciones en la plataforma" checked> Bloqueo de nuevas operaciones</label>
+          <label><input type="checkbox" value="la retención de saldos a su favor hasta compensar la deuda"> Retención y compensación de saldos a favor</label>
+          <label><input type="checkbox" value="la derivación del caso a nuestra asesoría legal externa para evaluar las acciones que correspondan"> Derivación a asesoría legal externa</label>
+          <label><input type="checkbox" value="la comunicación del incidente a la entidad financiera involucrada"> Comunicación a la entidad financiera</label>
+        </div>
+        <p class="hint">Marcá solo lo que la empresa tiene decidido y puede ejecutar. Los escalones 2 y 3 listan estas medidas en el correo.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <div class="out-head"><h2 style="margin:0">Borrador del correo</h2><span class="pill" id="stepPill">Escalón 1</span></div>
+        <div class="alerts" id="alerts"></div>
+        <label for="to">Para</label>
+        <input id="to" readonly style="margin-bottom:8px">
+        <label for="subject">Asunto</label>
+        <input id="subject" style="margin-bottom:8px">
+        <label for="body">Mensaje (podés editarlo antes de copiar)</label>
+        <textarea id="body"></textarea>
+        <div class="review">
+          <label><input type="checkbox" class="rv"> Verifiqué que los hechos, el monto y las fechas coinciden con el panel.</label>
+          <label><input type="checkbox" class="rv"> El artículo citado de los T&amp;C es el vigente y aplica a este caso.</label>
+          <label><input type="checkbox" class="rv"> Las consecuencias nombradas son las que la empresa va a ejecutar.</label>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="copy" disabled>Copiar correo</button>
+          <button type="button" class="ghost" id="regen">Regenerar desde el formulario</button>
+          <span class="toast" id="toast" hidden></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
